@@ -219,6 +219,7 @@
 %typemap(in, fragment="Eigen_Fragments") CLASS (CLASS temp)
 {
   ConvertFromNumpyToEigenMatrix<CLASS>(&temp, $input);
+  if (PyErr_Occurred()) SWIG_fail;
   $1 = temp;
 }
 // In: const&
@@ -226,6 +227,7 @@
 {
   // In: const&
   ConvertFromNumpyToEigenMatrix<CLASS>(&temp, $input);
+  if (PyErr_Occurred()) SWIG_fail;
   $1 = &temp;
 }
 // In: &
@@ -233,6 +235,7 @@
 {
   // In: non-const&
   ConvertFromNumpyToEigenMatrix<CLASS>(&temp, $input);
+  if (PyErr_Occurred()) SWIG_fail;
   $1 = &temp;
 }
 // In: const* (not yet implemented)

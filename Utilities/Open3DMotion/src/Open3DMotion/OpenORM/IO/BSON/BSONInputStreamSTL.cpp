@@ -14,7 +14,7 @@ namespace Open3DMotion
 	{
 	}
 
-	void BSONInputStreamSTL::SkipBytes(UInt32 count)  throw(BSONReadException)
+	void BSONInputStreamSTL::SkipBytes(UInt32 count)
 	{
     size_t start_pos = static_cast<size_t>(input.tellg());
 		input.seekg(count, std::ios::cur);
@@ -22,7 +22,7 @@ namespace Open3DMotion
 			throw BSONReadException("error skipping bytes in BSON stream");
 	}
 
-	void BSONInputStreamSTL::ReadBinary(void* binary, UInt32 size)  throw(BSONReadException)
+	void BSONInputStreamSTL::ReadBinary(void* binary, UInt32 size)
 	{
 		input.read((char*)binary, size);
 		if (input.fail())

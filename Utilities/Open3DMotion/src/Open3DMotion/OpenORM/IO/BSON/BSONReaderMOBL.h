@@ -25,7 +25,7 @@ namespace Open3DMotion
 	protected:
 		
 		/** Read the value part of a BSON element */
-		virtual TreeValue* ReadElementValue(UInt8 elementcode) throw (BSONReadException);
+		virtual TreeValue* ReadElementValue(UInt8 elementcode);
 	};
 
 }

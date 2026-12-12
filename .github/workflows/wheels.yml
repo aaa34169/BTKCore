@@ -1,0 +1,47 @@
+# Build the Python wheels on the machines of GitHub and run the unit tests on each of them.
+# The wheels can be downloaded from the page of the run (tab "Actions", section "Artifacts").
+name: Python wheels
+
+on:
+  push:
+    branches: [python312-wheels]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the data used by the tests
+        uses: actions/checkout@v7
+        with:
+          repository: Biomechanical-ToolKit/BTKData
+          ref: 777b5987a8f62510914cfb45e9cf67845853b391
+          path: BTKData
+      - uses: pypa/cibuildwheel@v4.4.0
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-${{ matrix.os }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run build --sdist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error

@@ -53,7 +53,7 @@ namespace Open3DMotion
 	};
 	
 	// check file id, processor type and number format
-  bool FileFormatC3D::Probe(const MotionFileHandler& /*context*/, TreeValue*& readoptions, istream& is) const throw(MotionFileException)
+  bool FileFormatC3D::Probe(const MotionFileHandler& /*context*/, TreeValue*& readoptions, istream& is) const
   {
     FileFormatOptionsC3D options;
 
@@ -112,7 +112,7 @@ namespace Open3DMotion
   //----------------------------------------------------------
   // Read C3D
 
-  TreeValue* FileFormatC3D::Read(const MotionFileHandler& context, istream& is, const BinMemFactory& memfactory, const TreeValue* readoptions) const throw(MotionFileException) 
+  TreeValue* FileFormatC3D::Read(const MotionFileHandler& context, istream& is, const BinMemFactory& memfactory, const TreeValue* readoptions) const
   {
 		// parse options
 		FileFormatOptionsC3D c3doptions;
@@ -663,7 +663,7 @@ namespace Open3DMotion
   //----------------------------------------------------------
   // Write C3D
 
-  void FileFormatC3D::Write(const MotionFileHandler& context, const TreeValue* contents, std::ostream& os, const TreeValue* writeoptions) const throw(MotionFileException)
+  void FileFormatC3D::Write(const MotionFileHandler& context, const TreeValue* contents, std::ostream& os, const TreeValue* writeoptions) const
   {
 		// parse options
 		FileFormatOptionsC3D c3doptions;

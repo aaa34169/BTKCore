@@ -1,8 +1,15 @@
-# First release build with CMAKE 2.6.2.
-# The prior versions of CMAKE have not been tested
-CMAKE_MINIMUM_REQUIRED(VERSION 2.6.2)
+CMAKE_MINIMUM_REQUIRED(VERSION 3.18)
 # BTK: Biomechanical ToolKit
 PROJECT(BTK)
+
+# The embedded Open3DMotion sources use dynamic exception specifications
+# (e.g. "throw(X)"). They were removed from the language in C++17.
+IF(NOT DEFINED CMAKE_CXX_STANDARD)
+  SET(CMAKE_CXX_STANDARD 14)
+ENDIF(NOT DEFINED CMAKE_CXX_STANDARD)
+SET(CMAKE_CXX_STANDARD_REQUIRED ON)
+# The static libraries are linked into the Python module.
+SET(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 # BTK version number.
 SET(BTK_VERSION_MAJOR 0)
@@ -21,6 +28,8 @@ SET(BTK_LIBRARY_VERSION_STRING "${BTK_VERSION_MAJOR}.${BTK_VERSION_MINOR}")
 # Using the configuration "Always full RPATH"
 # from http://www.cmake.org/Wiki/CMake_RPATH_handling
 #             --------------------------
+# To silence warning for policy CMP0042.
+SET(CMAKE_MACOSX_RPATH ON)
 # use, i.e. don't skip the full RPATH for the build tree
 SET(CMAKE_SKIP_BUILD_RPATH  FALSE)
 # when building, don't use the install RPATH already
@@ -250,7 +259,7 @@ ADD_SUBDIRECTORY(Code)
 # Wrapping
 ADD_SUBDIRECTORY(Wrapping)
 # PYTHON wrapping
-OPTION(BTK_WRAP_PYTHON "Wrap BTK classes into Python (Require SWIG 2.x)." OFF)
+OPTION(BTK_WRAP_PYTHON "Wrap BTK classes into Python (Require SWIG 4.x)." OFF)
 IF(BTK_WRAP_PYTHON)
   ADD_SUBDIRECTORY(Wrapping/Python)
 ENDIF(BTK_WRAP_PYTHON)
@@ -365,12 +374,14 @@ ENDIF(NOT BTK_INSTALL_NO_DEVELOPMENT)
 CONFIGURE_FILE(${BTK_CMAKE_MODULE_PATH}/UseBTK.cmake.in
                ${BTK_BINARY_DIR}/UseBTK.cmake COPYONLY IMMEDIATE)
 
-# Save the compiler settings so another project can import them.
-INCLUDE(${CMAKE_ROOT}/Modules/CMakeExportBuildSettings.cmake)
-CMAKE_EXPORT_BUILD_SETTINGS(${BTK_BINARY_DIR}/BTKBuildSettings.cmake)
+# The commands CMAKE_EXPORT_BUILD_SETTINGS and EXPORT_LIBRARY_DEPENDENCIES were
+# removed from CMake. The first one has no replacement (the file is kept as it is
+# included by the projects using BTK).
+FILE(WRITE ${BTK_BINARY_DIR}/BTKBuildSettings.cmake "# Intentionally empty\n")
 
 # Save library dependencies.
-EXPORT_LIBRARY_DEPENDENCIES(${BTK_BINARY_DIR}/BTKLibraryDepends.cmake)
+FILE(WRITE ${BTK_BINARY_DIR}/BTKLibraryDepends.cmake
+  "SET(BTKIO_LIB_DEPENDS \"general;BTKCommon;\")\nSET(BTKBasicFilters_LIB_DEPENDS \"general;BTKCommon;\")\n")
 
 # Create the BTKConfig.cmake file containing the BTK configuration.
 INCLUDE (${BTK_CMAKE_MODULE_PATH}/btkGenerateBTKConfig.cmake)

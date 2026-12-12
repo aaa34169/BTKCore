@@ -32,10 +32,10 @@ namespace Open3DMotion
 	public:
 
 		/** Read whole document - any unsupported fields are skipped */
-		void ReadDocument(TreeCompound& compound)  throw(BSONReadException);
+		void ReadDocument(TreeCompound& compound);
 
 		/** Read document as a list (require first item to be a string containing element name, returns NULL if not a string there) */
-		TreeList* ReadList()  throw(BSONReadException);
+		TreeList* ReadList();
 
 		/** Read next BSON element in stream
 
@@ -43,32 +43,32 @@ namespace Open3DMotion
 				@param value filled with pointer to new TreeValue, or NULL if class unsupported
 				@return true if there was another element in the stream, false otherwise
 		*/
-		bool ReadElement(std::string& name, TreeValue*& value)  throw(BSONReadException);
+		bool ReadElement(std::string& name, TreeValue*& value);
 
 		/** Read a C-string (ASCII subset of UTF-8) */
-		void ReadCString(std::string& s) throw(BSONReadException);
+		void ReadCString(std::string& s);
 
 		/** Read generic UTF-8 string */
-		void ReadString(std::string& s) throw(BSONReadException);
+		void ReadString(std::string& s);
 
 	protected:
 
 		/** Read the value part of a BSON element */
-		virtual TreeValue* ReadElementValue(UInt8 elementcode) throw (BSONReadException);
+		virtual TreeValue* ReadElementValue(UInt8 elementcode);
 
 	public:
 
 		/** Skip forwards by a specified number of bytes 
 		    @param count number of bytes to skip
 		 */
-		void SkipBytes(UInt32 count)  throw(BSONReadException)
+		void SkipBytes(UInt32 count)
 		{ input.SkipBytes(count); }
 
 		/** Read a specified amount of data 
 		    @param binary pointer to buffer of required size to hold data
 				@param size the amount of data to read, in bytes
 		  */
-		void ReadBinary(void* binary, UInt32 size)  throw(BSONReadException)
+		void ReadBinary(void* binary, UInt32 size)
 		{ input.ReadBinary(binary, size); }
 
 		/** Discover whether there are more bytes available for subsequent read or skip operations

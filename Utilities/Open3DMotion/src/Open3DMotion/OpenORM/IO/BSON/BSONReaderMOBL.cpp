@@ -14,7 +14,7 @@
 
 namespace Open3DMotion
 {
-	TreeValue* BSONReaderMOBL::ReadElementValue(UInt8 elementcode)  throw (BSONReadException)
+	TreeValue* BSONReaderMOBL::ReadElementValue(UInt8 elementcode)
 	{
 		if (elementcode == UInt8(0x05))
 		{

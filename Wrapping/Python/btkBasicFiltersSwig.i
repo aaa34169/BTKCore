@@ -233,8 +233,6 @@ struct btkStringAxes
   std::string Axis3;
 };
 
-%nestedworkaround SeparateKnownVirtualMarkersFilter::StringAxes;
-
 %{
   typedef btkSeparateKnownVirtualMarkersFilter_impl::StringAxes btkStringAxes;
 %}

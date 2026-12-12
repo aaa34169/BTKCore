@@ -32,7 +32,7 @@ namespace Open3DMotion
 	{
 	}
 
-	void BSONReader::ReadDocument(TreeCompound& compound)  throw(BSONReadException)
+	void BSONReader::ReadDocument(TreeCompound& compound)
 	{
 		UInt32 size(0);
 		ReadBinary(&size, 4);
@@ -55,7 +55,7 @@ namespace Open3DMotion
 		}
 	}
 
-	TreeList* BSONReader::ReadList()  throw(BSONReadException)
+	TreeList* BSONReader::ReadList()
 	{
 		UInt32 size(0);
 		ReadBinary(&size, 4);
@@ -98,7 +98,7 @@ namespace Open3DMotion
 		return lst;
 	}
 
-	bool BSONReader::ReadElement(std::string& name, TreeValue*& value)  throw(BSONReadException)
+	bool BSONReader::ReadElement(std::string& name, TreeValue*& value)
 	{
 		// init value to NULL & empty name
 		name.clear();
@@ -124,7 +124,7 @@ namespace Open3DMotion
 		return true;
 	}
 
-	TreeValue* BSONReader::ReadElementValue(UInt8 elementcode) throw (BSONReadException)
+	TreeValue* BSONReader::ReadElementValue(UInt8 elementcode)
 	{
 		// read element data
 		// take care that any allocated memory is either freed or left pointed to by value
@@ -257,7 +257,7 @@ namespace Open3DMotion
 		return NULL;
 	}
 
-	void BSONReader::ReadCString(std::string& s) throw(BSONReadException)
+	void BSONReader::ReadCString(std::string& s)
 	{
 		while (true)
 		{
@@ -269,7 +269,7 @@ namespace Open3DMotion
 		}
 	}
 
-	void BSONReader::ReadString(std::string& s) throw(BSONReadException)
+	void BSONReader::ReadString(std::string& s)
 	{
 		// size including compulsory null-terminator
 		UInt32 size(0);

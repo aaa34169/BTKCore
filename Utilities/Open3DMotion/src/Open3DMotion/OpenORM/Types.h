@@ -19,10 +19,15 @@
 #include <stddef.h>
 #endif
 
-#ifdef __GNUC__
+// Note: MinGW already provides _stricmp and _finite
+#if defined(__GNUC__)
 #include <string.h>
+#endif
+#if defined(__GNUC__) && !defined(__MINGW32__)
+#include <strings.h>
+#include <cmath>
 #define _stricmp strcasecmp
-#define _finite isfinite
+#define _finite std::isfinite
 #endif
 
 #ifndef SIZE_MAX

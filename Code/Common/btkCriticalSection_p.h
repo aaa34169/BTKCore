@@ -43,15 +43,16 @@
 #if defined(HAVE_SPROC)
   #include <abi_mutex.h> // Needed for sproc implementation of mutex
   typedef abilock_t _;
-#elif defined(HAVE_PTHREADS) || defined(HAVE_HP_PTHREADS)
-  #include <pthread.h> // Needed for pthreads implementation of mutex
-  typedef pthread_mutex_t btk_critical_section_t;
+// WARNING: Same order as in the source file (MinGW defines both Win32 threads and pthreads).
 #elif defined(HAVE_WIN32_THREADS)
   #ifndef WIN32_LEAN_AND_MEAN
     #define WIN32_LEAN_AND_MEAN
   #endif
   #include <windows.h>
   typedef CRITICAL_SECTION btk_critical_section_t;
+#elif defined(HAVE_PTHREADS) || defined(HAVE_HP_PTHREADS)
+  #include <pthread.h> // Needed for pthreads implementation of mutex
+  typedef pthread_mutex_t btk_critical_section_t;
 #else
   typedef int btk_critical_section_t;
 #endif

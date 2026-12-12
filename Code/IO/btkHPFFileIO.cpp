@@ -150,6 +150,9 @@ namespace btk
         size_t chunkPosition = static_cast<size_t>(bifs.TellRead());
         chunkID = bifs.ReadI64();
         chunkSize = bifs.ReadI64();
+        // The end of the file must be checked before SeekRead: since C++11, seekg() clears the EOF bit.
+        if (bifs.EndFile() || bifs.Fail())
+          break;
         int64_t already_read = 16;
         if ((chunkID == channelInfoChunkID) || (chunkID == dataChunkID))
         {

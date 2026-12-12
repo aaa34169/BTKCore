@@ -14,7 +14,7 @@ namespace Open3DMotion
 {
 	using namespace std;
 
-	void Interpolate::Linear(TimeSequence& ts)  throw(NoSuchFieldException)
+	void Interpolate::Linear(TimeSequence& ts)
   {
     //size_t numframes = ts.NumFrames(); // Not used
     bool haveseen = false;
@@ -86,7 +86,7 @@ namespace Open3DMotion
 		}
   }
 
-	void Interpolate::Cubic(TimeSequence& ts, size_t maxnumslopesamples /*=10*/)  throw(NoSuchFieldException)
+	void Interpolate::Cubic(TimeSequence& ts, size_t maxnumslopesamples /*=10*/)
   {
     // size_t numframes = ts.NumFrames(); // Not used
     bool haveseen = false;

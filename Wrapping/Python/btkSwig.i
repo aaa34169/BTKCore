@@ -65,7 +65,7 @@ def Iterate(c):
     For example:
   
     for i in btk.Iterate(acq.GetPoints()):
-        print i.GetLabel()
+        print(i.GetLabel())
     """
     i = c.Begin()
     while i != c.End():

@@ -2,7 +2,7 @@
 # Since MacOS 10.9, the default is to use libc++ and C++11.
 # If the CMAKE_OSX_DEPLOYMENT_TARGET is set to 10.8 or less, the C++11 flag is not activated. In this case, we force to use the libstdc++ library
 IF(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
-  EXEC_PROGRAM(sw_vers ARGS -productVersion OUTPUT_VARIABLE MACOS_VERSION)
+  EXECUTE_PROCESS(COMMAND sw_vers -productVersion OUTPUT_VARIABLE MACOS_VERSION OUTPUT_STRIP_TRAILING_WHITESPACE)
   IF(MACOS_VERSION VERSION_GREATER "10.8")
     IF((NOT "${CMAKE_OSX_DEPLOYMENT_TARGET}" STREQUAL "") AND (CMAKE_OSX_DEPLOYMENT_TARGET VERSION_LESS "10.9"))
       MESSAGE(STATUS "\nForce to use libc++ under MacOS 10.9 and greater even if the\ndeployment target is set to 10.8 or less.\n")

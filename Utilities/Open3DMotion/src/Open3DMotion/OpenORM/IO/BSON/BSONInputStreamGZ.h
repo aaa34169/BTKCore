@@ -25,9 +25,9 @@ namespace Open3DMotion
 
 	public:
 
-		virtual void SkipBytes(UInt32 count)  throw(BSONReadException);
+		virtual void SkipBytes(UInt32 count);
 
-		virtual void ReadBinary(void* binary, UInt32 size)  throw(BSONReadException);
+		virtual void ReadBinary(void* binary, UInt32 size);
 
 		virtual bool HaveMore();
 

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "swig>=4.1", "numpy>=2.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "btkcore"
+version = "0.4.0.dev0"
+description = "Python binding for the C++ library Biomechanical ToolKit (BTK)"
+readme = "Readme.md"
+requires-python = ">=3.12"
+license = "BSD-3-Clause"
+license-files = ["Copyright.txt"]
+authors = [{ name = "Arnaud Barré" }]
+keywords = ["motion capture", "gait analysis", "C3D", "btk"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: C++",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+# The extension is compiled with NumPy 2 but also works with NumPy 1.26.
+dependencies = ["numpy>=1.26"]
+
+[project.urls]
+Source = "https://github.com/fablebGitHub/BTKCore"
+Upstream = "https://github.com/Biomechanical-ToolKit/BTKCore"
+
+[tool.scikit-build]
+minimum-version = "0.10"
+cmake.version = ">=3.18"
+cmake.build-type = "Release"
+# Only the files btk.py and _btk are distributed, not the C++ SDK.
+install.components = ["Python"]
+wheel.packages = []
+sdist.exclude = ["Testing/Data", "Documentation", ".github"]
+
+[tool.scikit-build.cmake.define]
+BTK_WRAP_PYTHON = true
+BUILD_SHARED_LIBS = false
+
+[tool.cibuildwheel]
+build = ["cp312-*", "cp313-*", "cp314-*"]
+skip = ["*-musllinux_*", "*-win32", "*_i686"]
+# BTKData is fetched by the workflow .github/workflows/wheels.yml
+test-command = "python {project}/Testing/Python/run_tests.py {project}/BTKData"

@@ -22,13 +22,13 @@ namespace Open3DMotion
 		/** Skip forwards by a specified number of bytes 
 		    @param count number of bytes to skip
 		 */
-		virtual void SkipBytes(UInt32 count)  throw(BSONReadException) = 0;
+		virtual void SkipBytes(UInt32 count)   = 0;
 
 		/** Read a specified amount of data 
 		    @param binary pointer to buffer of required size to hold data
 				@param size the amount of data to read, in bytes
 		  */
-		virtual void ReadBinary(void* binary, UInt32 size)  throw(BSONReadException) = 0;
+		virtual void ReadBinary(void* binary, UInt32 size)   = 0;
 
 		/** Discover whether there are more bytes available for subsequent read or skip operations
 		    @return true if more bytes, false otherwise

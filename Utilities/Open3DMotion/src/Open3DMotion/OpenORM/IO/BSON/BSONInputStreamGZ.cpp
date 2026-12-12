@@ -33,12 +33,12 @@ namespace Open3DMotion
 		free(output_buffer);
 	}
 
-	void BSONInputStreamGZ::SkipBytes(UInt32 count)  throw(BSONReadException)
+	void BSONInputStreamGZ::SkipBytes(UInt32 count)
 	{
 		ReadBinary(NULL, count);
 	}
 
-	void BSONInputStreamGZ::ReadBinary(void* binary, UInt32 size)  throw(BSONReadException)
+	void BSONInputStreamGZ::ReadBinary(void* binary, UInt32 size)
 	{
 		UInt32 bytes_remaining = size;
 		while (true)

@@ -57,7 +57,7 @@ namespace Open3DMotion
   public:
 
     // retrieve element in row i, column j
-    double& operator() (int i, int j) throw(MathsException)
+    double& operator() (int i, int j)
     {
       CODAMOTION_MATHS_VERIFY(i >= 0);
       CODAMOTION_MATHS_VERIFY(j >= 0);
@@ -67,7 +67,7 @@ namespace Open3DMotion
     }
 
     // retrieve element in row i, column j (const)
-    const double& operator() (int i, int j) const throw(MathsException)
+    const double& operator() (int i, int j) const
     {
       CODAMOTION_MATHS_VERIFY(i >= 0);
       CODAMOTION_MATHS_VERIFY(j >= 0);
@@ -93,7 +93,7 @@ namespace Open3DMotion
     { return n; }
 
     // set identity (square matrices only)
-    Matrix& ID() throw(MathsException)
+    Matrix& ID()
     {
       CODAMOTION_MATHS_VERIFY(m == n);
       if (m != n)
@@ -138,7 +138,7 @@ namespace Open3DMotion
     }
 
 		// set to transpose(A).A
-    void ATA(const Matrix& A) throw(MathsException)
+    void ATA(const Matrix& A)
     {
       if (x)
         delete x;
@@ -150,7 +150,7 @@ namespace Open3DMotion
     }
 
     // set to transpose(A)
-    void Transpose(const Matrix& A) throw(MathsException)
+    void Transpose(const Matrix& A)
     {
       if (x)
         delete x;
@@ -179,10 +179,10 @@ namespace Open3DMotion
     static void SVD(double* U, double* s, double* VT, const double* A, long rows, long cols);
 
     // Least squares | A.x - b |^2
-    static void LS(double* A, double* b, long rows, long cols)  throw(MathsException);
+    static void LS(double* A, double* b, long rows, long cols);
 
     // Constrained least squares | A.x - c |^2, B.x = d
-    static void LS(double* x, double* A, double* c, double* B, double* d, long rowsA, long colsAandB, long rowsB)  throw(MathsException);
+    static void LS(double* x, double* A, double* c, double* B, double* d, long rowsA, long colsAandB, long rowsB);
 
   protected:
     double* x;

@@ -1,10 +1,20 @@
 # -*- coding: utf-8 -*- 
 
 import btk
+import numpy
 import unittest
 import _TDDConfigure 
 
 class C3DFileWriterTest(unittest.TestCase):
+
+  def assertAlmostEqual(self, first, second, places=7, msg=None, delta=None):
+      try:
+          super().assertAlmostEqual(first,second,places,msg, delta)
+      except TypeError:
+          first = numpy.asarray(first).item()
+          second = numpy.asarray(second).item()
+          super().assertAlmostEqual(first,second,places,msg, delta)
+  
   def test_NoFileNoInput(self):
     writer = btk.btkAcquisitionFileWriter()
     self.assertRaises(RuntimeError, writer.Update)
@@ -1172,11 +1182,11 @@ class C3DFileWriterTest(unittest.TestCase):
     dims = metadata.GetChild('DESCRIPTIONS').GetInfo().GetDimensions()
     blank = metadata.GetChild('DESCRIPTIONS').GetInfo().ToString()
     self.assertEqual(dims[0], 0)
-    for i in xrange(0,num):
+    for i in range(0,num):
           self.assertEqual(blank[i], '')
     dims = metadata.GetChild('SUBJECTS').GetInfo().GetDimensions()
     blank = metadata.GetChild('SUBJECTS').GetInfo().ToString()
     self.assertEqual(dims[0], 0)
-    for i in xrange(0,num):
+    for i in range(0,num):
           self.assertEqual(blank[i], '')
     

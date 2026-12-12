@@ -1,6 +1,7 @@
  # -*- coding: utf-8 -*- 
 
 import btk
+import numpy
 import unittest
 import platform
 import _TDDConfigure
@@ -17,6 +18,17 @@ class C3DFileReaderTest(unittest.TestCase):
         self.assertRaises(RuntimeError, reader.Update)
         # self.assertRaisesRegexp(RuntimeError, 'File doesn\'t exist\nFilename: test.c3d', reader.Update) # Python 2.7+
     
+
+    def assertAlmostEqual(self, first, second, places=7, msg=None, delta=None):
+        try:
+            super().assertAlmostEqual(first,second,places,msg, delta)
+        except TypeError:
+            first = numpy.asarray(first).item()
+            second = numpy.asarray(second).item()
+            super().assertAlmostEqual(first,second,places,msg, delta)
+
+
+
     def test_Sample01_Eb015pi(self):
         reader = btk.btkAcquisitionFileReader()
         reader.SetFilename(_TDDConfigure.C3DFilePathIN + 'sample01/Eb015pi.c3d')

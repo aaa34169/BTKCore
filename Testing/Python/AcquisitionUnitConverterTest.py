@@ -1,8 +1,20 @@
 import btk
+import numpy
 import unittest
 import _TDDConfigure
 
 class AcquisitionUnitConverterTest(unittest.TestCase):
+
+    def assertAlmostEqual(self, first, second, places=7, msg=None, delta=None):
+        try:
+            super().assertAlmostEqual(first,second,places,msg, delta)
+        except TypeError:
+            first = numpy.asarray(first).item()
+            second = numpy.asarray(second).item()
+            super().assertAlmostEqual(first,second,places,msg, delta)
+    
+
+
     def test_NoInputNoConversion(self):
         uc = btk.btkAcquisitionUnitConverter()
         uc.Update()

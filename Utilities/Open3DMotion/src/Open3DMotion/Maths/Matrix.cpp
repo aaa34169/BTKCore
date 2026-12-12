@@ -93,7 +93,7 @@ namespace Open3DMotion
   }
 
   // Least squares | A.x - b |^2
-  void Matrix::LS(double* A, double* b, long rows, long cols) throw(MathsException)
+  void Matrix::LS(double* A, double* b, long rows, long cols)
   {
     CODAMOTION_MATHS_VERIFY(rows >= cols); // overdetermined only
     long one(1);
@@ -119,7 +119,7 @@ namespace Open3DMotion
   }
 
   // Constrained least squares | A.x - c |^2, B.x = d
-  void Matrix::LS(double* x, double* A, double* c, double* B, double* d, long rowsA, long colsAandB, long rowsB)  throw(MathsException)
+  void Matrix::LS(double* x, double* A, double* c, double* B, double* d, long rowsA, long colsAandB, long rowsB)
   {
     CODAMOTION_MATHS_VERIFY(rowsA >= colsAandB); // overdetermined only
 
