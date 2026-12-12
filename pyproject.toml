@@ -22,7 +22,7 @@ classifiers = [
 dependencies = ["numpy>=1.26"]
 
 [project.urls]
-Source = "https://github.com/fablebGitHub/BTKCore"
+Source = "https://github.com/aaa34169/BTKCore"
 Upstream = "https://github.com/Biomechanical-ToolKit/BTKCore"
 
 [tool.scikit-build]
