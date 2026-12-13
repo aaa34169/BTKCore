@@ -28,3 +28,18 @@ class RegressionTest(unittest.TestCase):
         reader = btk.btkAcquisitionFileReader()
         reader.SetFilename(_TDDConfigure.TDD_FilePathIN + 'XMOVESamples/testReadWriteEmptyXMove.xmove')
         self.assertRaises(RuntimeError, reader.Update)
+
+    def test_EMGFrameNumber(self):
+        # Same issue with the two parts of the number of frames.
+        reader = btk.btkAcquisitionFileReader()
+        reader.SetFilename(_TDDConfigure.TDD_FilePathIN + 'EliteSamples/1123xa01/1123xa01.EMG')
+        reader.Update()
+        self.assertEqual(reader.GetOutput().GetAnalogFrameNumber(), 4564)
+
+    def test_TRBDataAddress(self):
+        # The two halves of the address were read in an order left to the compiler.
+        reader = btk.btkAcquisitionFileReader()
+        reader.SetFilename(_TDDConfigure.TDD_FilePathIN + 'TRBSamples/HHStatic_OneFrame.trb')
+        reader.Update()
+        self.assertEqual(reader.GetOutput().GetPointFrameNumber(), 247)
+        self.assertEqual(reader.GetOutput().GetPointNumber(), 37)

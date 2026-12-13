@@ -159,7 +159,9 @@ namespace btk
       size_t dataAddress;
       uint32_t id, tempU;
       float freq, tempF, firstTime;
-      dataAddress = bifs.ReadU16()  << 16 | bifs.ReadU16();
+      // One read per statement: the evaluation order of the operands of | is unspecified.
+      dataAddress = bifs.ReadU16();
+      dataAddress = dataAddress << 16 | bifs.ReadU16();
       dataAddress *= 4;
       this->ReadKeyValueU32(&id, &bifs, 0x0101);
       this->ReadKeyValueU32(&tempU, &bifs, 0x0102); // ?

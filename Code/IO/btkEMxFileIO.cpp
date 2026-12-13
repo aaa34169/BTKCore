@@ -115,7 +115,9 @@ namespace btk
       bifs.Open(filename, BinaryFileStream::In);
       // Bytes 1-2: 0x0000
       bifs.SeekRead(4, BinaryFileStream::Current);
-      int numFra = bifs.ReadU16() + bifs.ReadU16() * 1000;
+      // One read per statement: the evaluation order of the operands of + is unspecified.
+      int numFra = bifs.ReadU16();
+      numFra += bifs.ReadU16() * 1000;
       int numCha = bifs.ReadU16();
       double freq = static_cast<double>(bifs.ReadU16());
       output->Init(0,numFra,numCha);
