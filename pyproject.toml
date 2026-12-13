@@ -41,5 +41,7 @@ BUILD_SHARED_LIBS = false
 [tool.cibuildwheel]
 build = ["cp312-*", "cp313-*", "cp314-*"]
 skip = ["*-musllinux_*", "*-win32", "*_i686"]
+# Show the messages of the compiler in the log
+build-verbosity = 1
 # BTKData is fetched by the workflow .github/workflows/wheels.yml
 test-command = "python {project}/Testing/Python/run_tests.py {project}/BTKData"
