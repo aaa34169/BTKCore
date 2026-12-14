@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "btkcore"
-version = "0.4.0a2"
+version = "0.4.0a3"
 description = "Python binding for the C++ library Biomechanical ToolKit (BTK)"
 readme = "Packaging/Python/README.md"
 requires-python = ">=3.10"

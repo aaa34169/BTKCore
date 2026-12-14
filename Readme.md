@@ -15,7 +15,7 @@ APIs documentation and tutorials are proposed on the main website of the project
 The Python binding is distributed on [PyPI](https://pypi.org/project/btkcore) as a wheel named `btkcore`. The module is still imported with `import btk`.
 Do not install it in an environment which already contains the package `btk` from conda-forge (the files have the same names).
 
-The wheels are built and tested for Windows, Linux and MacOS by the workflow `.github/workflows/wheels.yml`
+The wheels are built and tested for Windows and Linux by the workflow `.github/workflows/wheels.yml`
 (tab "Actions" of the repository on GitHub). No compiler is needed to use them:
 
     pip install btkcore

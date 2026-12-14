@@ -2,8 +2,8 @@
 # The wheels can be downloaded from the page of the run (tab "Actions", section "Artifacts").
 #
 # The tags publish the wheels. The version in the tag must be the one in pyproject.toml.
-#   testpypi-v0.4.0a2 -> https://test.pypi.org/project/btkcore
-#   v0.4.0a2          -> https://pypi.org/project/btkcore
+#   testpypi-v0.4.0a3 -> https://test.pypi.org/project/btkcore
+#   v0.4.0a3          -> https://pypi.org/project/btkcore
 name: Python wheels
 
 on:
@@ -20,12 +20,12 @@ jobs:
   wheels:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    # MacOS does not build yet: do not block the publication of the other wheels.
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        # MacOS does not build yet and would block the publication: it is only built when the
+        # workflow is started manually (tab "Actions", button "Run workflow").
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["macos-latest"]' || '["windows-latest", "ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v7
       - name: Get the data used by the tests
