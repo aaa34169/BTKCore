@@ -1,0 +1,66 @@
+# Conda package of btkcore for Windows.
+#
+# Nothing is compiled here: the recipe repackages the wheels published on PyPI. So the version
+# must be on PyPI before. For a new version, update 'version' and the sha256 of each wheel
+# (https://pypi.org/project/btkcore/#files, link "view details").
+#
+#   conda build Packaging/Conda --override-channels -c conda-forge --croot C:\cb
+{% set version = "0.4.0a3" %}
+
+package:
+  name: btkcore
+  version: {{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/cp{{ py }}/b/btkcore/btkcore-{{ version }}-cp{{ py }}-cp{{ py }}-win_amd64.whl
+  sha256: 5650191eb7e5e15510c93eb6983b9229aff5301fa4f697a6a98fd9d6455afaae  # [py==310]
+  sha256: 62d4fc284472788372b072bab3ecf0bf128e14831e80904df44e4082199c8065  # [py==311]
+  sha256: 3553f070b4f07457bbdfcd2c4d79160230f7ac2fb4bb4d542fa415eaa21a20c5  # [py==312]
+  sha256: 73c4e099f94bfad1949883a75dc97cfbf8b24b960148fa4d3ef7b21ed9b71de9  # [py==313]
+  sha256: 802d0a59107133b8b7895dedc2627ae23aa84c3e6b476e2483ebc1573229fd9c  # [py==314]
+
+build:
+  number: 0
+  skip: true  # [not win64]
+  script:
+    - {{ PYTHON }} -m pip install --no-deps --no-index --find-links . btkcore=={{ version }} -vv
+
+requirements:
+  host:
+    - python
+    - pip
+  run:
+    - python
+    - numpy >=1.23.5
+    # The wheels are compiled by GitHub with the version 14.52 of the tools of Microsoft.
+    - vc14_runtime >=14.52
+  run_constrained:
+    # The package btk of conda-forge has the same files (btk.py and _btk.pyd): both cannot be
+    # installed in the same environment. No version of btk satisfies this constraint.
+    - btk <0a0
+
+test:
+  imports:
+    - btk
+  requires:
+    - pip
+  commands:
+    - pip check
+  # run_test.py writes a C3D file and reads it back
+
+about:
+  home: https://github.com/aaa34169/BTKCore
+  dev_url: https://github.com/aaa34169/BTKCore
+  summary: "Python binding for the C++ library Biomechanical ToolKit (BTK)"
+  description: |
+    BTK reads, modifies and writes the files of motion capture systems (C3D, TRB, TRC, ...).
+    The package is named btkcore but the module is imported with "import btk". It replaces the
+    package btk of conda-forge, and adds the support of NumPy 2 and of the recent versions of Python.
+  license: BSD-3-Clause AND MPL-2.0 AND MIT AND BSL-1.0
+  license_file:
+    - btkcore-{{ version }}.dist-info/licenses/Copyright.txt
+    - btkcore-{{ version }}.dist-info/licenses/Utilities/
+
+extra:
+  recipe-maintainers:
+    - fleboeuf
