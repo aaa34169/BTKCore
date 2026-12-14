@@ -4,7 +4,7 @@ Python binding of the [Biomechanical ToolKit (BTK)](https://github.com/Biomechan
 a C++ library to read, modify and write the files of motion capture systems (C3D, TRB, TRC, ...).
 
 This package is built from a [fork](https://github.com/aaa34169/BTKCore) of the original project
-created by Arnaud Barré. It adds the support of Python 3.12 and later, and of NumPy 2.
+created by Arnaud Barré. It adds the support of Python 3.10 and later, and of NumPy 2.
 
 ## Installation
 

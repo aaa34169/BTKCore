@@ -2,13 +2,13 @@
 # The wheels can be downloaded from the page of the run (tab "Actions", section "Artifacts").
 #
 # The tags publish the wheels. The version in the tag must be the one in pyproject.toml.
-#   testpypi-v0.4.0a1 -> https://test.pypi.org/project/btkcore
-#   v0.4.0a1          -> https://pypi.org/project/btkcore
+#   testpypi-v0.4.0a2 -> https://test.pypi.org/project/btkcore
+#   v0.4.0a2          -> https://pypi.org/project/btkcore
 name: Python wheels
 
 on:
   push:
-    branches: [python312-wheels]
+    branches: [master, python312-wheels]
     tags: ["v*", "testpypi-v*"]
   pull_request:
   workflow_dispatch:

@@ -10,15 +10,15 @@ All the informations to build the C++ libraries and bindings are provided in fil
 
 APIs documentation and tutorials are proposed on the main website of the project: http://b-tk.googlecode.com
 
-## Python 3 (3.12 and later)
+## Python 3 (3.10 and later)
 
-The Python binding is distributed as a wheel named `btkcore`. The module is still imported with `import btk`.
+The Python binding is distributed on [PyPI](https://pypi.org/project/btkcore) as a wheel named `btkcore`. The module is still imported with `import btk`.
 Do not install it in an environment which already contains the package `btk` from conda-forge (the files have the same names).
 
 The wheels are built and tested for Windows, Linux and MacOS by the workflow `.github/workflows/wheels.yml`
 (tab "Actions" of the repository on GitHub). No compiler is needed to use them:
 
-    pip install btkcore-0.4.0a1-cp312-cp312-win_amd64.whl
+    pip install btkcore
 
 To build the wheel from the sources, a C++ compiler is required (Visual Studio Build Tools on Windows). CMake and SWIG are installed automatically:
 
