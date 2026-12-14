@@ -4,18 +4,33 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "btkcore"
-version = "0.4.0.dev0"
+version = "0.4.0a1"
 description = "Python binding for the C++ library Biomechanical ToolKit (BTK)"
-readme = "Readme.md"
+readme = "Packaging/Python/README.md"
 requires-python = ">=3.12"
-license = "BSD-3-Clause"
-license-files = ["Copyright.txt"]
+# BTK and Open3DMotion (BSD), Eigen (MPL), pugixml (MIT), Boost (BSL, only in the sdist)
+license = "BSD-3-Clause AND MPL-2.0 AND MIT AND BSL-1.0"
+license-files = [
+  "Copyright.txt",
+  "Utilities/Open3DMotion/LICENSE.txt",
+  "Utilities/boost/LICENSE_1_0.txt",
+  "Utilities/eigen3/COPYING.BSD",
+  "Utilities/eigen3/COPYING.MPL2",
+  "Utilities/eigen3/COPYING.README",
+  "Utilities/libb64/LICENSE.txt",
+  "Utilities/pugixml/LICENSE.txt",
+]
 authors = [{ name = "Arnaud Barré" }]
+maintainers = [{ name = "Fabien Leboeuf" }]
 keywords = ["motion capture", "gait analysis", "C3D", "btk"]
 classifiers = [
+  "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
   "Programming Language :: C++",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Scientific/Engineering",
 ]
 # The extension is compiled with NumPy 2 but also works with NumPy 1.26.
@@ -32,7 +47,7 @@ cmake.build-type = "Release"
 # Only the files btk.py and _btk are distributed, not the C++ SDK.
 install.components = ["Python"]
 wheel.packages = []
-sdist.exclude = ["Testing/Data", "Documentation", ".github"]
+sdist.exclude = ["Testing/Data", "Documentation", ".github", "Utilities/CxxTest"]
 
 [tool.scikit-build.cmake.define]
 BTK_WRAP_PYTHON = true

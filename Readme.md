@@ -18,7 +18,7 @@ Do not install it in an environment which already contains the package `btk` fro
 The wheels are built and tested for Windows, Linux and MacOS by the workflow `.github/workflows/wheels.yml`
 (tab "Actions" of the repository on GitHub). No compiler is needed to use them:
 
-    pip install btkcore-0.4.0.dev0-cp312-cp312-win_amd64.whl
+    pip install btkcore-0.4.0a1-cp312-cp312-win_amd64.whl
 
 To build the wheel from the sources, a C++ compiler is required (Visual Studio Build Tools on Windows). CMake and SWIG are installed automatically:
 
